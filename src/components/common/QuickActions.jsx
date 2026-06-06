@@ -6,8 +6,8 @@ import { useTranslation } from '../../context/LanguageContext';
 const QuickActions = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { t } = useTranslation();
-  const phoneNumber = '0912717253';
-  const whatsappNumber = '251912717253';
+  const phoneNumber = '0900063089';
+  const whatsappNumber = '251900063089';
 
   return (
     <div className="fixed bottom-8 left-8 z-50 flex flex-col-reverse items-start space-y-reverse space-y-4">

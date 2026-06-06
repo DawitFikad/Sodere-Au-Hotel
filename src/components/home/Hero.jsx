@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useTranslation } from '../../context/LanguageContext';
-import bg from '../../assets/bg.png';
+import bg from '../../assets/bg22.png';
 
 const Hero = () => {
   const { t } = useTranslation();
@@ -49,7 +49,7 @@ const Hero = () => {
       >
         <img
           src={bg}
-          alt="AU Addis Hotel Exterior"
+          alt="Sodere Hotel AU Exterior"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-black/20"></div>

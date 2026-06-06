@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaRegHeart, FaGlobe } from 'react-icons/fa';
 import { useTranslation } from '../../context/LanguageContext';
 import { languages } from '../../translations';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logo33.png';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -41,17 +41,17 @@ const Navbar = () => {
     <nav className={`fixed w-full z-50 transition-all duration-500 ${
       isScrolled || !isHomePage ? 'bg-primary shadow-2xl py-2 border-b border-gold/30' : 'bg-transparent py-4'
     }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[95%] mx-auto px-2">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center group">
             <img
               src={logo}
-              alt="AU Addis Hotel"
-              className="h-10 sm:h-12 md:h-16 w-auto"
+              alt="Sodere Hotel AU"
+              className="h-12 sm:h-14 md:h-20 w-auto"
             />
-            <div className="flex flex-col ml-1 sm:ml-2 md:ml-2">
-              <span className="text-sm sm:text-lg md:text-2xl font-bold text-white tracking-wider transition-colors duration-300">{t('nav.hotel_name')}</span>
-              <span className="text-[8px] sm:text-[10px] md:text-xs tracking-[0.3em] font-semibold text-gold transition-colors duration-300">{t('nav.hotel_sublabel')}</span>
+            <div className="flex flex-col ml-1 sm:ml-2">
+              <span className="text-base sm:text-xl md:text-3xl font-black text-white tracking-tighter transition-colors duration-300 uppercase leading-none drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">{t('nav.hotel_name')}</span>
+              <span className="text-[10px] sm:text-xs md:text-sm tracking-[0.2em] font-black text-gold transition-colors duration-300 uppercase leading-none mt-1 drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]">{t('nav.hotel_sublabel')}</span>
             </div>
           </Link>
 

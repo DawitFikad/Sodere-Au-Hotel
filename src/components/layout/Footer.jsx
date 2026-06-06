@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaFacebookF, FaInstagram, FaTwitter, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
 import { useTranslation } from '../../context/LanguageContext';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logo33.png';
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -16,7 +16,7 @@ const Footer = () => {
             <Link to="/" className="flex items-center gap-3 mb-8 group">
               <img
                 src={logo}
-                alt="AU Addis Hotel"
+                alt="Sodere Hotel AU"
                 className="h-12 w-auto"
               />
               <div className="flex flex-col">
@@ -115,7 +115,7 @@ const Footer = () => {
                 placeholder={t('footer.newsletter_placeholder')}
                 className="bg-primary-light/30 border border-white/10 rounded-xl px-5 py-4 text-white focus:border-secondary outline-none transition-all placeholder:text-slate-500 font-light"
               />
-              <button type="submit" className="btn-secondary !text-primary py-4 !shadow-none">{t('footer.newsletter_subscribe')}</button>
+              <button type="submit" className="bg-gradient-to-r from-[#F9E076] via-[#D4AF37] to-[#F9E076] hover:from-[#D4AF37] hover:via-[#F9E076] hover:to-[#D4AF37] text-black font-black py-4 rounded-xl transition-all duration-500 shadow-[0_0_20px_rgba(212,175,55,0.3)] uppercase tracking-widest">{t('footer.newsletter_subscribe')}</button>
             </form>
           </div>
         </div>

@@ -30,15 +30,15 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-gold hover:bg-gold-dark text-primary-dark px-8 py-3 rounded-xl transition-all duration-300 font-semibold shadow-lg hover:shadow-xl hover:shadow-gold/25;
+    @apply bg-gold hover:bg-gold-dark text-black px-8 py-3 rounded-xl transition-all duration-300 font-black shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] uppercase tracking-wider;
   }
   
   .btn-secondary {
-    @apply bg-primary hover:bg-gold hover:text-primary-dark text-white px-8 py-3 rounded-xl transition-all duration-300 font-semibold shadow-lg hover:shadow-xl;
+    @apply bg-white hover:bg-gold text-primary-dark px-8 py-3 rounded-xl transition-all duration-300 font-black shadow-lg hover:shadow-xl uppercase tracking-wider;
   }
 
   .btn-outline {
-    @apply border-2 border-gold text-gold hover:bg-gold hover:text-primary-dark px-8 py-3 rounded-xl transition-all duration-300 font-semibold;
+    @apply border-2 border-gold text-gold hover:bg-gold hover:text-primary-dark px-8 py-3 rounded-xl transition-all duration-300 font-black uppercase tracking-wider;
   }
 
   .section-container {

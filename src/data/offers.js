@@ -3,7 +3,7 @@ export const offers = [
     id: 1,
     title: 'Weekend Escape Package',
     tagline: 'Perfect for a quick getaway',
-    description: 'Enjoy a relaxing weekend at AU Addis Hotel with complimentary breakfast, late checkout, and a 15% discount on our finest suites.',
+    description: 'Enjoy a relaxing weekend at Sodere Hotel AU with complimentary breakfast, late checkout, and a 15% discount on our finest suites.',
     price: 299,
     originalPrice: 450,
     image: 'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?q=80&w=1000&auto=format&fit=crop',
