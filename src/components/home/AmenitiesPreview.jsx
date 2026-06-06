@@ -1,15 +1,18 @@
 import { amenities } from '../../data/amenities';
 import { motion } from 'framer-motion';
+import { useTranslation } from '../../context/LanguageContext';
 
 const AmenitiesPreview = () => {
+  const { t } = useTranslation();
+
   return (
     <section className="section-container bg-accent">
       <div className="flex flex-col lg:flex-row items-center gap-20">
         <div className="lg:w-1/2">
-          <span className="text-secondary font-bold uppercase tracking-[0.3em] text-sm mb-6 block">World-Class Services</span>
-          <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 leading-tight">Everything You Need For A Perfect Stay</h2>
+          <span className="text-secondary font-bold uppercase tracking-[0.3em] text-sm mb-6 block">{t('home.amenities.subtitle')}</span>
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 leading-tight">{t('home.amenities.heading')}</h2>
           <p className="text-slate-600 mb-12 text-lg font-light leading-relaxed">
-            At AU Addis Hotel, we pride ourselves on providing exceptional service and top-notch amenities. From our gourmet restaurant to our state-of-the-art fitness center, every detail is crafted for your comfort.
+            {t('home.amenities.desc')}
           </p>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -71,7 +74,7 @@ const AmenitiesPreview = () => {
             className="absolute -bottom-12 -left-12 bg-primary text-white p-12 rounded-3xl shadow-[0_30px_60px_rgba(30,41,59,0.3)] hidden md:block border-4 border-white"
           >
             <p className="text-5xl font-bold mb-2 text-secondary">10+</p>
-            <p className="text-xs uppercase tracking-[0.3em] font-bold text-white/70">Years of Excellence</p>
+            <p className="text-xs uppercase tracking-[0.3em] font-bold text-white/70">{t('home.amenities.years')}</p>
           </motion.div>
         </div>
       </div>

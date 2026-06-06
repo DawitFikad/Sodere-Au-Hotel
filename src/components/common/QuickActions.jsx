@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { FaWhatsapp, FaPhoneAlt, FaComments } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from '../../context/LanguageContext';
 
 const QuickActions = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useTranslation();
   const phoneNumber = '0912717253';
   const whatsappNumber = '251912717253';
 
   return (
     <div className="fixed bottom-8 left-8 z-50 flex flex-col-reverse items-start space-y-reverse space-y-4">
-      {/* Main Toggle Button */}
       <motion.button
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
@@ -25,7 +26,6 @@ const QuickActions = () => {
         <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
       </motion.button>
 
-      {/* Action Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -45,8 +45,8 @@ const QuickActions = () => {
                 <FaWhatsapp size={24} />
               </div>
               <div className="pr-4">
-                <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">WhatsApp</p>
-                <p className="text-primary font-bold">Chat with us</p>
+                <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">{t('quick_actions.whatsapp')}</p>
+                <p className="text-primary font-bold">{t('quick_actions.chat')}</p>
               </div>
             </motion.a>
 
@@ -59,8 +59,8 @@ const QuickActions = () => {
                 <FaPhoneAlt size={20} />
               </div>
               <div className="pr-4">
-                <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">Phone Call</p>
-                <p className="text-primary font-bold">Call 091 271 7253</p>
+                <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">{t('quick_actions.phone')}</p>
+                <p className="text-primary font-bold">{t('quick_actions.call')}</p>
               </div>
             </motion.a>
           </motion.div>

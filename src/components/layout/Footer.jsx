@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaFacebookF, FaInstagram, FaTwitter, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
+import { useTranslation } from '../../context/LanguageContext';
 import logo from '../../assets/logo.png';
 
 const Footer = () => {
+  const { t } = useTranslation();
+
   return (
     <footer className="bg-primary text-white pt-24 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,12 +20,12 @@ const Footer = () => {
                 className="h-12 w-auto"
               />
               <div className="flex flex-col">
-                <span className="text-3xl font-bold tracking-wider text-white transition-colors duration-300">AU ADDIS</span>
-                <span className="text-xs tracking-[0.4em] font-bold text-gold">HOTEL</span>
+                <span className="text-3xl font-bold tracking-wider text-white transition-colors duration-300">{t('nav.hotel_name')}</span>
+                <span className="text-xs tracking-[0.4em] font-bold text-gold">{t('nav.hotel_sublabel')}</span>
               </div>
             </Link>
             <p className="text-slate-300 mb-8 leading-relaxed font-light">
-              Experience luxury and comfort in the heart of Addis Ababa. AU Addis Hotel offers a unique boutique experience with world-class amenities and traditional Ethiopian hospitality.
+              {t('footer.brand_desc')}
             </p>
             <div className="flex space-x-5">
               {[
@@ -45,15 +48,18 @@ const Footer = () => {
           {/* Quick Links */}
           <div>
             <h4 className="text-xl font-bold mb-10 text-white relative inline-block">
-              Quick Links
+              {t('footer.quick_links')}
               <span className="absolute -bottom-2 left-0 w-12 h-1 bg-secondary rounded-full"></span>
             </h4>
             <ul className="space-y-5">
               {[
-                { name: 'Rooms & Suites', path: '/rooms' },
-                { name: 'Our Amenities', path: '/amenities' },
-                { name: 'Photo Gallery', path: '/gallery' },
-                { name: 'Contact Us', path: '/contact' },
+                { name: t('footer.link_rooms'), path: '/rooms' },
+                { name: t('footer.link_amenities'), path: '/amenities' },
+                { name: t('footer.link_gallery'), path: '/gallery' },
+                { name: t('footer.link_reviews'), path: '/reviews' },
+                { name: t('footer.link_offers'), path: '/offers' },
+                { name: t('footer.link_faq'), path: '/faq' },
+                { name: t('footer.link_contact'), path: '/contact' },
               ].map((link) => (
                 <li key={link.name}>
                   <Link 
@@ -71,7 +77,7 @@ const Footer = () => {
           {/* Contact Info */}
           <div>
             <h4 className="text-xl font-bold mb-10 text-white relative inline-block">
-              Get In Touch
+              {t('footer.get_in_touch')}
               <span className="absolute -bottom-2 left-0 w-12 h-1 bg-secondary rounded-full"></span>
             </h4>
             <ul className="space-y-6">
@@ -79,19 +85,19 @@ const Footer = () => {
                 <div className="w-10 h-10 rounded-lg bg-primary-light/50 flex items-center justify-center text-secondary flex-shrink-0 group-hover:bg-secondary group-hover:text-primary transition-all duration-300 shadow-md">
                   <FaMapMarkerAlt />
                 </div>
-                <span className="text-slate-300 font-light mt-1">Kirkos, Addis Ababa, Ethiopia</span>
+                <span className="text-slate-300 font-light mt-1">{t('footer.address')}</span>
               </li>
               <li className="flex items-center space-x-4 group">
                 <div className="w-10 h-10 rounded-lg bg-primary-light/50 flex items-center justify-center text-secondary flex-shrink-0 group-hover:bg-secondary group-hover:text-primary transition-all duration-300 shadow-md">
                   <FaPhoneAlt />
                 </div>
-                <span className="text-slate-300 font-light">091 271 7253</span>
+                <span className="text-slate-300 font-light">{t('footer.phone')}</span>
               </li>
               <li className="flex items-center space-x-4 group">
                 <div className="w-10 h-10 rounded-lg bg-primary-light/50 flex items-center justify-center text-secondary flex-shrink-0 group-hover:bg-secondary group-hover:text-primary transition-all duration-300 shadow-md">
                   <FaEnvelope />
                 </div>
-                <span className="text-slate-300 font-light">info@auaddis.com</span>
+                <span className="text-slate-300 font-light">{t('footer.email')}</span>
               </li>
             </ul>
           </div>
@@ -99,26 +105,26 @@ const Footer = () => {
           {/* Newsletter */}
           <div>
             <h4 className="text-xl font-bold mb-10 text-white relative inline-block">
-              Newsletter
+              {t('footer.newsletter_heading')}
               <span className="absolute -bottom-2 left-0 w-12 h-1 bg-secondary rounded-full"></span>
             </h4>
-            <p className="text-slate-300 mb-6 font-light">Subscribe to get special offers and updates.</p>
-            <form className="flex flex-col space-y-4">
+            <p className="text-slate-300 mb-6 font-light">{t('footer.newsletter_desc')}</p>
+            <form className="flex flex-col space-y-4" onSubmit={(e) => e.preventDefault()}>
               <input 
                 type="email" 
-                placeholder="Your Email Address" 
+                placeholder={t('footer.newsletter_placeholder')}
                 className="bg-primary-light/30 border border-white/10 rounded-xl px-5 py-4 text-white focus:border-secondary outline-none transition-all placeholder:text-slate-500 font-light"
               />
-              <button type="submit" className="btn-secondary !text-primary py-4 !shadow-none">Subscribe</button>
+              <button type="submit" className="btn-secondary !text-primary py-4 !shadow-none">{t('footer.newsletter_subscribe')}</button>
             </form>
           </div>
         </div>
 
         <div className="border-t border-white/10 pt-10 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
-          <p className="font-light">© 2026 AU Addis Hotel. All rights reserved.</p>
+          <p className="font-light">© 2026 {t('footer.copyright')}</p>
           <div className="flex space-x-8 mt-6 md:mt-0 font-light">
-            <a href="#" className="hover:text-secondary transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-secondary transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-secondary transition-colors">{t('footer.privacy')}</a>
+            <a href="#" className="hover:text-secondary transition-colors">{t('footer.terms')}</a>
           </div>
         </div>
       </div>

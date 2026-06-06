@@ -1,10 +1,14 @@
 import Hero from '../components/home/Hero';
 import FeaturedRooms from '../components/home/FeaturedRooms';
 import AmenitiesPreview from '../components/home/AmenitiesPreview';
+import RoomRecommendations from '../components/home/RoomRecommendations';
 import { motion } from 'framer-motion';
 import { FaStar, FaQuoteLeft } from 'react-icons/fa';
+import { useTranslation } from '../context/LanguageContext';
 
 const Home = () => {
+  const { t } = useTranslation();
+
   const reviews = [
     {
       name: 'Alastair C.',
@@ -40,12 +44,12 @@ const Home = () => {
             className="relative"
           >
             <div className="absolute -top-10 left-1/2 -translate-x-1/2 text-primary/5 text-9xl font-bold select-none -z-10">
-              Luxury
+              {t('home.luxury.bg_text')}
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8">Experience Pure <span className="text-gold">Luxury</span></h2>
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8">{t('home.luxury.heading')} <span className="text-gold">{t('home.luxury.highlight')}</span></h2>
             <div className="w-20 h-1 bg-secondary mx-auto mb-10"></div>
             <p className="text-slate-600 max-w-4xl mx-auto text-lg leading-relaxed font-light">
-              Located in the vibrant Kirkos neighborhood, AU Addis Hotel is your gateway to the rich history and culture of Addis Ababa. Whether you're here for business or leisure, our boutique sanctuary offers an unparalleled experience of Ethiopian hospitality.
+              {t('home.luxury.desc')}
             </p>
           </motion.div>
         </div>
@@ -53,11 +57,12 @@ const Home = () => {
 
       <FeaturedRooms />
       <AmenitiesPreview />
+      <RoomRecommendations />
 
       {/* Reviews Section */}
       <section className="section-container bg-primary text-white">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">Guest Reviews</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">{t('home.reviews.heading')}</h2>
           <div className="w-24 h-1 bg-secondary mx-auto"></div>
         </div>
 
@@ -91,15 +96,15 @@ const Home = () => {
       <section className="section-container">
         <div className="flex flex-col lg:flex-row items-center gap-16">
           <div className="lg:w-1/2">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6">Perfect Location</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-6">{t('home.location.heading')}</h2>
             <p className="text-slate-600 mb-8 leading-relaxed text-lg font-light">
-              Situated in the Kirkos neighborhood, the government hub of Addis Ababa. We are just minutes away from Meskel Square, history museums, and upscale restaurants.
+              {t('home.location.desc')}
             </p>
             <div className="bg-white p-8 rounded-2xl border-l-8 border-secondary shadow-xl">
-              <p className="font-bold text-primary mb-3 text-xl">Location Summary:</p>
+              <p className="font-bold text-primary mb-3 text-xl">{t('home.location.summary')}</p>
               <div className="space-y-2">
-                <p className="text-slate-600 flex items-center gap-2"><span className="w-2 h-2 bg-secondary rounded-full"></span> Neighborhood: Kirkos</p>
-                <p className="text-slate-600 flex items-center gap-2"><span className="w-2 h-2 bg-secondary rounded-full"></span> Rating: 3.6 - Great for visitors</p>
+                <p className="text-slate-600 flex items-center gap-2"><span className="w-2 h-2 bg-secondary rounded-full"></span> {t('home.location.neighborhood')}</p>
+                <p className="text-slate-600 flex items-center gap-2"><span className="w-2 h-2 bg-secondary rounded-full"></span> {t('home.location.rating')}</p>
               </div>
             </div>
           </div>

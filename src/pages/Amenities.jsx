@@ -1,7 +1,10 @@
 import { amenities } from '../data/amenities';
 import { motion } from 'framer-motion';
+import { useTranslation } from '../context/LanguageContext';
 
-const Amenities = () => {
+const AmenitiesPage = () => {
+  const { t } = useTranslation();
+
   return (
     <div className="pt-24 bg-white">
       {/* Header */}
@@ -22,7 +25,7 @@ const Amenities = () => {
             transition={{ duration: 0.8 }}
             className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]"
           >
-            Our <span className="text-gold">Amenities</span>
+            {t('amenities.header.heading')} <span className="text-gold">{t('amenities.header.highlight')}</span>
           </motion.h1>
           <motion.div
             initial={{ width: 0 }}
@@ -36,7 +39,7 @@ const Amenities = () => {
             transition={{ duration: 1, delay: 0.8 }}
             className="text-secondary uppercase tracking-[0.5em] font-bold text-sm drop-shadow-md"
           >
-            World-Class Facilities
+            {t('amenities.header.subtitle')}
           </motion.p>
         </div>
       </section>
@@ -71,12 +74,12 @@ const Amenities = () => {
             <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1000&auto=format&fit=crop" alt="Restaurant" className="w-full h-full object-cover" />
           </div>
           <div className="lg:w-1/2 p-16 lg:p-24 text-white">
-            <span className="text-secondary font-bold uppercase tracking-[0.3em] mb-6 block text-sm">Fine Dining</span>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 text-white">Gourmet Restaurant</h2>
+            <span className="text-secondary font-bold uppercase tracking-[0.3em] mb-6 block text-sm">{t('amenities.featured.subtitle')}</span>
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 text-white">{t('amenities.featured.heading')}</h2>
             <p className="text-slate-300 mb-12 text-xl font-light leading-relaxed">
-              Indulge in a culinary journey at our signature restaurant. We serve a wide array of local Ethiopian delicacies alongside international favorites, all prepared by our expert chefs.
+              {t('amenities.featured.desc')}
             </p>
-            <button className="btn-secondary px-12 py-5 !text-primary">View Menu</button>
+            <button className="btn-secondary px-12 py-5 !text-primary">{t('amenities.featured.view_menu')}</button>
           </div>
         </div>
       </section>
@@ -84,4 +87,4 @@ const Amenities = () => {
   );
 };
 
-export default Amenities;
+export default AmenitiesPage;

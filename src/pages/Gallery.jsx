@@ -1,20 +1,23 @@
 import { motion } from 'framer-motion';
+import { useTranslation } from '../context/LanguageContext';
 
 const Gallery = () => {
+  const { t } = useTranslation();
+
   const images = [
     { url: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1000&auto=format&fit=crop', category: 'Exterior' },
     { url: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1000&auto=format&fit=crop', category: 'Lobby' },
     { url: 'https://images.unsplash.com/photo-1551882547-ff43c63efe81?q=80&w=1000&auto=format&fit=crop', category: 'Service' },
     { url: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1000&auto=format&fit=crop', category: 'Suites' },
     { url: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=1000&auto=format&fit=crop', category: 'Rooms' },
-    { url: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1000&auto=format&fit=crop', category: 'Pool' },
+    { url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1000&auto=format&fit=crop', category: 'Pool' },
     { url: 'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?q=80&w=1000&auto=format&fit=crop', category: 'Spa' },
     { url: 'https://images.unsplash.com/photo-1561501900-3701fa6a0864?q=80&w=1000&auto=format&fit=crop', category: 'Bar' },
     { url: 'https://images.unsplash.com/photo-1544124499-58912cbddaad?q=80&w=1000&auto=format&fit=crop', category: 'Dining' },
     { url: 'https://images.unsplash.com/photo-1578683010236-d716f9759678?q=80&w=1000&auto=format&fit=crop', category: 'Interior' },
     { url: 'https://images.unsplash.com/photo-1551632432-c7d419a0a4fb?q=80&w=1000&auto=format&fit=crop', category: 'Bathroom' },
     { url: 'https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?q=80&w=1000&auto=format&fit=crop', category: 'Food' },
-    { url: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=1000&auto=format&fit=crop', category: 'Suites' },
+    { url: 'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?q=80&w=1000&auto=format&fit=crop', category: 'Suites' },
     { url: 'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=1000&auto=format&fit=crop', category: 'Balcony' },
     { url: 'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?q=80&w=1000&auto=format&fit=crop', category: 'Lounge' },
   ];
@@ -39,7 +42,7 @@ const Gallery = () => {
             transition={{ duration: 0.8 }}
             className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]"
           >
-            <span className="text-gold">Gallery</span>
+            <span className="text-gold">{t('gallery.header.heading')}</span>
           </motion.h1>
           <motion.div
             initial={{ width: 0 }}
@@ -53,7 +56,7 @@ const Gallery = () => {
             transition={{ duration: 1, delay: 0.8 }}
             className="text-secondary uppercase tracking-[0.5em] font-bold text-sm drop-shadow-md"
           >
-            A Glimpse of Paradise
+            {t('gallery.header.subtitle')}
           </motion.p>
         </div>
       </section>
@@ -85,7 +88,7 @@ const Gallery = () => {
                   whileHover={{ y: 0, opacity: 1 }}
                   className="text-primary bg-secondary px-10 py-4 rounded-xl font-bold uppercase tracking-[0.2em] text-sm shadow-2xl"
                 >
-                  View Space
+                  {t('gallery.view_space')}
                 </motion.span>
               </div>
             </motion.div>

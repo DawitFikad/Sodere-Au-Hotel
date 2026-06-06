@@ -1,8 +1,11 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { useTranslation } from '../../context/LanguageContext';
 import bg from '../../assets/bg.png';
 
 const Hero = () => {
+  const { t } = useTranslation();
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -38,7 +41,6 @@ const Hero = () => {
 
   return (
     <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
-      {/* Background Image with Zoom Animation */}
       <motion.div 
         initial={{ scale: 1.1 }}
         animate={{ scale: 1 }}
@@ -53,7 +55,6 @@ const Hero = () => {
         <div className="absolute inset-0 bg-black/20"></div>
       </motion.div>
 
-      {/* Hero Content */}
       <motion.div 
         variants={containerVariants}
         initial="hidden"
@@ -65,10 +66,10 @@ const Hero = () => {
           className="flex flex-col sm:flex-row items-center justify-center gap-6 max-w-7xl mx-auto px-8 py-8"
         >
           <Link to="/rooms" className="border-2 border-white/40 text-white px-8 sm:px-12 py-4 sm:py-5 text-base sm:text-xl rounded-2xl transition-all duration-300 w-full sm:w-auto hover:border-gold hover:text-gold hover:scale-105 font-bold">
-            Explore Rooms
+            {t('hero.explore_rooms')}
           </Link>
           <Link to="/booking" className="bg-gold hover:bg-gold-light text-primary-dark px-8 sm:px-12 py-4 sm:py-5 text-base sm:text-xl rounded-2xl transition-all duration-300 w-full sm:w-auto hover:scale-105 font-bold shadow-lg shadow-gold/30">
-            Book Your Stay
+            {t('hero.book_your_stay')}
           </Link>
         </motion.div>
       </motion.div>
