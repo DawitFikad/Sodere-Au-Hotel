@@ -16,8 +16,8 @@ const RoomRecommendations = () => {
   return (
     <section className="section-container bg-accent">
       <div className="text-center mb-20">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">{t('recommendations.heading')} <span className="text-gold">{t('recommendations.highlight')}</span></h2>
-        <div className="w-24 h-1 bg-secondary mx-auto mb-8"></div>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">{t('recommendations.heading')} <span className="text-gold-shimmer">{t('recommendations.highlight')}</span></h2>
+        <div className="w-24 h-1.5 bg-gold-gradient mx-auto mb-8 rounded-full shadow-[0_0_15px_rgba(255,215,0,0.4)]"></div>
         <p className="text-slate-600 max-w-2xl mx-auto text-lg font-light leading-relaxed">
           {t('recommendations.desc')}
         </p>
@@ -33,11 +33,11 @@ const RoomRecommendations = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: idx * 0.1 }}
               viewport={{ once: true }}
-              className="bg-white rounded-3xl p-10 shadow-xl border border-slate-100 hover:shadow-gold/10 transition-shadow duration-300"
+              className="bg-white rounded-3xl p-10 shadow-xl border border-gold/10 hover:shadow-gold/20 transition-all duration-300 group"
             >
               <div className="flex items-center gap-4 mb-8">
-                <div className="w-16 h-16 bg-accent rounded-2xl flex items-center justify-center text-primary text-3xl shadow-lg">
-                  <type.icon />
+                <div className="w-16 h-16 bg-accent rounded-2xl flex items-center justify-center text-primary text-3xl shadow-lg border border-gold/10 group-hover:bg-gold-gradient transition-all duration-300">
+                  <type.icon className="text-gold-24k group-hover:text-primary transition-colors" />
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold">{t(`recommendations.${type.key}`)}</h3>
@@ -52,18 +52,18 @@ const RoomRecommendations = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.2 + i * 0.1 }}
                     viewport={{ once: true }}
-                    className="flex items-center justify-between p-4 rounded-2xl bg-accent/50 hover:bg-accent transition-colors group"
+                    className="flex items-center justify-between p-4 rounded-2xl bg-accent/50 hover:bg-white hover:shadow-lg transition-all group"
                   >
                     <div className="flex items-center gap-4">
                       <img src={room.image} alt={room.name} className="w-16 h-16 rounded-xl object-cover shadow-md" />
                       <div>
-                        <p className="font-bold text-primary group-hover:text-secondary transition-colors">{t(`room_${room.id}_name`)}</p>
+                        <p className="font-bold text-primary group-hover:text-gold-shimmer transition-colors">{t(`room_${room.id}_name`)}</p>
                         <p className="text-sm text-slate-500 font-light">{t('common.from')} ${room.price}{t('recommendations.per_night')}</p>
                       </div>
                     </div>
                     <Link
                       to={`/rooms`}
-                      className="text-xs font-bold uppercase tracking-wider text-secondary hover:text-gold-light transition-colors"
+                      className="text-xs font-bold uppercase tracking-wider text-gold-24k hover:text-gold-shimmer transition-colors"
                     >
                       {t('recommendations.view')}
                     </Link>

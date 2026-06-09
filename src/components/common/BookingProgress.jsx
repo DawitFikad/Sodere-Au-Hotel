@@ -28,9 +28,9 @@ const BookingProgress = ({ currentStep = 'room' }) => {
                 }}
                 className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg transition-all duration-300 ${
                   isCompleted
-                    ? 'bg-secondary text-primary-dark'
+                    ? 'bg-gold-gradient text-primary'
                     : isCurrent
-                    ? 'bg-secondary text-primary-dark ring-4 ring-secondary/30'
+                    ? 'bg-gold-gradient text-primary ring-4 ring-gold/30'
                     : 'bg-primary-light/20 text-slate-400'
                 }`}
               >
@@ -38,7 +38,7 @@ const BookingProgress = ({ currentStep = 'room' }) => {
               </motion.div>
               <span
                 className={`mt-3 text-xs font-bold uppercase tracking-[0.15em] transition-colors duration-300 ${
-                  isCompleted || isCurrent ? 'text-secondary' : 'text-slate-400'
+                  isCompleted || isCurrent ? 'text-gold-shimmer' : 'text-slate-400'
                 }`}
               >
                 {step.label}
@@ -47,7 +47,7 @@ const BookingProgress = ({ currentStep = 'room' }) => {
             {index < steps.length - 1 && (
               <div
                 className={`w-16 sm:w-24 h-0.5 mx-3 sm:mx-4 transition-colors duration-300 rounded-full ${
-                  index < currentIndex ? 'bg-secondary' : 'bg-primary-light/20'
+                  index < currentIndex ? 'bg-gold-gradient' : 'bg-primary-light/20'
                 }`}
               />
             )}

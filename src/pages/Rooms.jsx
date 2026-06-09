@@ -18,7 +18,7 @@ const Rooms = () => {
           transition={{ duration: 1.5 }}
           className="absolute inset-0"
         >
-          <img src="https://images.unsplash.com/photo-1551882547-ff43c63efe81?q=80&w=1000&auto=format&fit=crop" alt="Background" className="w-full h-full object-cover" />
+          <img src="/sodere interance view.png" alt="Background" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-primary/60"></div>
         </motion.div>
         <div className="section-container relative z-10 text-center">
@@ -26,21 +26,21 @@ const Rooms = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]"
+            className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 text-white drop-shadow-[0_0_30px_rgba(255,215,0,0.5)]"
           >
-            {t('rooms.header.heading')} <span className="text-gold">{t('rooms.header.highlight')}</span>
+            {t('rooms.header.heading')} <span className="text-gold-shimmer">{t('rooms.header.highlight')}</span>
           </motion.h1>
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: "150px" }}
             transition={{ duration: 1, delay: 0.5 }}
-            className="h-1 bg-secondary mx-auto mb-8 shadow-lg"
+            className="h-1.5 bg-gold-gradient mx-auto mb-8 rounded-full shadow-[0_0_15px_rgba(255,215,0,0.5)]"
           ></motion.div>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.8 }}
-            className="text-secondary uppercase tracking-[0.5em] font-bold text-sm drop-shadow-md"
+            className="text-gold-24k uppercase tracking-[0.5em] font-bold text-sm drop-shadow-md"
           >
             {t('rooms.header.subtitle')}
           </motion.p>
@@ -50,7 +50,7 @@ const Rooms = () => {
             transition={{ duration: 1, delay: 1 }}
             className="mt-10"
           >
-            <Link to="/rooms/compare" className="inline-flex items-center gap-3 bg-secondary/10 text-secondary border border-secondary/30 px-8 py-4 rounded-xl font-bold text-sm uppercase tracking-[0.2em] hover:bg-secondary hover:text-primary-dark transition-all duration-300 shadow-lg">
+            <Link to="/rooms/compare" className="inline-flex items-center gap-3 bg-gold/10 text-gold-24k border border-gold/30 px-8 py-4 rounded-xl font-bold text-sm uppercase tracking-[0.2em] hover:bg-gold-gradient hover:text-primary-dark transition-all duration-300 shadow-lg">
               <FaExchangeAlt size={16} />
               {t('rooms.header.compare')}
             </Link>
@@ -96,35 +96,31 @@ const Rooms = () => {
                       initial={{ opacity: 0 }}
                       whileInView={{ opacity: 1 }}
                       transition={{ delay: 0.5 }}
-                      className="text-secondary font-bold text-xl sm:text-3xl mb-4 block"
+                      className="text-gold-24k font-bold text-xl sm:text-3xl mb-4 block drop-shadow-sm"
                     >
-                      {t('common.from')} ${room.price} / {t('common.per_night').replace('/', '')}
+                      ${room.price}<span className="text-sm font-light text-slate-400"> / {t('common.per_night')}</span>
                     </motion.span>
-                    <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 group-hover:text-secondary transition-colors duration-300">{roomName}</h2>
-                    <p className="text-slate-600 text-xl leading-relaxed font-light">{roomDesc}</p>
+                    <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 group-hover:text-gold-24k transition-colors duration-300">{roomName}</h3>
+                    <p className="text-slate-600 text-lg leading-relaxed font-light">{roomDesc}</p>
                   </div>
-                  
-                  <div>
-                    <h4 className="font-bold mb-8 uppercase tracking-[0.3em] text-sm text-primary">{t('rooms.section.amenities_title')}</h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-10">
-                      {amenitiesList.map((amenity, i) => (
-                        <motion.div 
-                          key={amenity}
-                          initial={{ opacity: 0, x: -10 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.3 + i * 0.1 }}
-                          className="flex items-center space-x-4 text-slate-600"
-                        >
-                          <div className="w-2 h-2 bg-secondary rounded-full shadow-sm"></div>
-                          <span className="font-medium text-lg">{amenity}</span>
-                        </motion.div>
-                      ))}
-                    </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    {amenitiesList.slice(0, 4).map((amenity, i) => (
+                      <div key={i} className="flex items-center gap-4 text-slate-700">
+                        <div className="w-2 h-2 rounded-full bg-gold-24k shadow-[0_0_8px_rgba(255,215,0,0.6)]"></div>
+                        <span className="text-sm font-medium uppercase tracking-wider">{amenity}</span>
+                      </div>
+                    ))}
                   </div>
-                  
-                  <Link to="/booking" className="btn-primary px-16 py-6 text-xl font-bold inline-block shadow-2xl hover:shadow-gold/40 transition-all duration-300 !rounded-2xl">
-                    {t('rooms.section.book')}
-                  </Link>
+
+                  <div className="pt-6">
+                    <Link
+                      to="/booking"
+                      className="btn-primary inline-block"
+                    >
+                      {t('home.featured.view_details')}
+                    </Link>
+                  </div>
                 </div>
               </motion.div>
             );

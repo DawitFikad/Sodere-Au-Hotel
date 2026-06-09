@@ -49,7 +49,7 @@ const IntroOverlay = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
             />
             <motion.h1
-              className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tighter uppercase leading-none"
+              className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tighter uppercase leading-none drop-shadow-[0_0_20px_rgba(255,215,0,0.5)]"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
@@ -57,7 +57,7 @@ const IntroOverlay = () => {
               SODERE
             </motion.h1>
             <motion.p
-              className="text-gold text-sm sm:text-base tracking-[0.2em] uppercase mt-1 font-black leading-none"
+              className="text-gold-shimmer text-sm sm:text-base tracking-[0.2em] uppercase mt-1 font-black leading-none drop-shadow-[0_0_10px_rgba(255,215,0,0.6)]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.6 }}

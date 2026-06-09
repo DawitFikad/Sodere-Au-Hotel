@@ -31,10 +31,11 @@ const BackToTop = () => {
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
-          whileHover={{ scale: 1.1, backgroundColor: '#b8860b' }}
+          whileHover={{ scale: 1.1, backgroundPosition: 'right center' }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-40 w-14 h-14 bg-secondary text-white rounded-2xl flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.3)] hover:shadow-gold/40 transition-all duration-300"
+          style={{ background: 'var(--gold-gradient)', backgroundSize: '200% auto' }}
+          className="fixed bottom-8 right-8 z-40 w-14 h-14 text-primary rounded-2xl flex items-center justify-center shadow-[0_10px_30px_rgba(255,215,0,0.3)] hover:shadow-gold/50 transition-all duration-500"
           title="Back to Top"
         >
           <FaChevronUp size={22} />

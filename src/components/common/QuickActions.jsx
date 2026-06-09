@@ -15,7 +15,7 @@ const QuickActions = () => {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-16 h-16 bg-primary text-white rounded-2xl flex items-center justify-center shadow-2xl z-50 relative overflow-hidden group"
+        className="w-16 h-16 bg-primary text-white rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(255,215,0,0.3)] z-50 relative overflow-hidden group border-2 border-gold/40 hover:shadow-[0_0_35px_rgba(255,215,0,0.7)] hover:border-gold/70 transition-all duration-300"
       >
         <div className={`transition-transform duration-300 ${isOpen ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100'}`}>
           <FaComments size={28} />

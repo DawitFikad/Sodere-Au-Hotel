@@ -37,13 +37,13 @@ const Wishlist = () => {
   return (
     <div className="pt-24 bg-white">
       <section className="bg-primary text-white py-32 relative overflow-hidden">
-        <motion.div
+        <motion.div 
           initial={{ scale: 1.2, opacity: 0 }}
           animate={{ scale: 1, opacity: 0.4 }}
           transition={{ duration: 1.5 }}
           className="absolute inset-0"
         >
-          <img src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?q=80&w=1000&auto=format&fit=crop" alt="Background" className="w-full h-full object-cover" />
+          <img src="/sodere view 1.png" alt="Background" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-primary/60"></div>
         </motion.div>
         <div className="section-container relative z-10 text-center">
@@ -51,21 +51,21 @@ const Wishlist = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]"
+            className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 text-white drop-shadow-[0_0_30px_rgba(255,215,0,0.5)]"
           >
-            {t('wishlist.header.heading')} <span className="text-gold">{t('wishlist.header.highlight')}</span>
+            {t('wishlist.header.heading')} <span className="text-gold-shimmer">{t('wishlist.header.highlight')}</span>
           </motion.h1>
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: '150px' }}
             transition={{ duration: 1, delay: 0.5 }}
-            className="h-1 bg-secondary mx-auto mb-8 shadow-lg"
+            className="h-1.5 bg-gold-gradient mx-auto mb-8 rounded-full shadow-[0_0_15px_rgba(255,215,0,0.5)]"
           ></motion.div>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.8 }}
-            className="text-secondary uppercase tracking-[0.5em] font-bold text-sm drop-shadow-md"
+            className="text-gold-24k uppercase tracking-[0.5em] font-bold text-sm drop-shadow-md"
           >
             {t('wishlist.header.subtitle')}
           </motion.p>
@@ -96,40 +96,28 @@ const Wishlist = () => {
                 whileHover={{ y: -15 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-accent rounded-3xl overflow-hidden shadow-xl group hover:shadow-gold/20 transition-all duration-500 border border-slate-100"
+                className="gold-card group transition-all duration-500"
               >
-                <div className="relative h-80 overflow-hidden">
+                <div className="relative h-72 overflow-hidden">
                   <img src={room.image} alt={room.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-primary/20 group-hover:bg-primary/0 transition-colors duration-500"></div>
-                  <div className="absolute top-6 right-6 bg-secondary text-primary px-6 py-2 rounded-full font-bold shadow-lg">
+                  <div className="absolute top-6 left-6 z-20">
+                    <button onClick={() => toggleWishlist(room.id)} className="w-12 h-12 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center text-gold-24k shadow-lg hover:scale-110 transition-all duration-300">
+                      <FaHeart />
+                    </button>
+                  </div>
+                  <div className="absolute top-6 right-6 bg-gold-gradient text-primary px-5 py-2 rounded-full font-bold shadow-lg text-sm border border-gold-light/30">
                     ${room.price}{t('common.per_night')}
                   </div>
-                  <button
-                    onClick={() => toggleWishlist(room.id)}
-                    className="absolute top-6 left-6 w-12 h-12 bg-red-500 text-white rounded-2xl flex items-center justify-center shadow-xl transition-all hover:scale-110"
-                  >
-                    <FaHeart size={20} />
-                  </button>
                 </div>
-                <div className="p-10">
-                  <h3 className="text-3xl font-bold mb-4 group-hover:text-secondary transition-colors duration-300">{t(`room_${room.id}_name`)}</h3>
-                  <p className="text-slate-600 mb-8 line-clamp-2 leading-relaxed font-light">{t(`room_${room.id}_desc`)}</p>
-                  <div className="flex flex-wrap gap-3 mb-10">
-                    {(() => {
-                      const translated = t(`room_${room.id}_amenities`);
-                      const amens = Array.isArray(translated) ? translated : room.amenities;
-                      return amens.slice(0, 3).map((amenity) => (
-                        <span key={amenity} className="text-[10px] bg-white text-primary border border-slate-100 px-4 py-2 rounded-full font-bold uppercase tracking-[0.1em]">
-                          {amenity}
-                        </span>
-                      ));
-                    })()}
+                <div className="p-8">
+                  <h3 className="text-2xl font-bold mb-4 group-hover:text-gold-shimmer transition-colors">{t(`room_${room.id}_name`)}</h3>
+                  <div className="flex gap-4 mb-8">
+                    {room.amenities.slice(0, 3).map((a) => (
+                      <span key={a} className="text-[10px] uppercase font-bold tracking-wider text-slate-400 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100 group-hover:border-gold/20 transition-colors">{a}</span>
+                    ))}
                   </div>
-                  <Link
-                    to="/booking"
-                    className="btn-primary w-full block text-center py-5 text-lg font-bold !rounded-2xl"
-                  >
-                    {t('wishlist.book')}
+                  <Link to="/booking" className="btn-primary block text-center shadow-xl shadow-gold/20">
+                    {t('home.featured.view_details')}
                   </Link>
                 </div>
               </motion.div>

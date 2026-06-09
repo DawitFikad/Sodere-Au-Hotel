@@ -39,7 +39,7 @@ const Navbar = () => {
 
   return (
     <nav className={`fixed w-full z-50 transition-all duration-500 ${
-      isScrolled || !isHomePage ? 'bg-primary shadow-2xl py-2 border-b border-gold/30' : 'bg-transparent py-4'
+      isScrolled || !isHomePage ? 'bg-primary/95 backdrop-blur-md shadow-2xl py-2 border-b border-gold/40' : 'bg-transparent py-4'
     }`}>
       <div className="max-w-[95%] mx-auto px-2">
         <div className="flex justify-between items-center">
@@ -49,9 +49,8 @@ const Navbar = () => {
               alt="Sodere Hotel AU"
               className="h-12 sm:h-14 md:h-20 w-auto"
             />
-            <div className="flex flex-col ml-1 sm:ml-2">
-              <span className="text-base sm:text-xl md:text-3xl font-black text-white tracking-tighter transition-colors duration-300 uppercase leading-none drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">{t('nav.hotel_name')}</span>
-              <span className="text-[10px] sm:text-xs md:text-sm tracking-[0.2em] font-black text-gold transition-colors duration-300 uppercase leading-none mt-1 drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]">{t('nav.hotel_sublabel')}</span>
+            <div className="ml-1 sm:ml-2">
+              <span className="text-base sm:text-xl md:text-3xl font-black text-white tracking-[0.15em] transition-colors duration-300 uppercase drop-shadow-[0_0_15px_rgba(255,215,0,0.5)]">{t('nav.hotel_name')} <span className="text-gold-shimmer">{t('nav.hotel_sublabel')}</span></span>
             </div>
           </Link>
 
@@ -61,10 +60,12 @@ const Navbar = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className="text-white/90 hover:text-gold transition-all duration-300 font-medium text-sm uppercase tracking-widest relative group"
+                className="text-white/90 font-bold text-sm uppercase tracking-widest relative group"
               >
-                {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all duration-300 group-hover:w-full"></span>
+                <span className="relative inline-block transition-all duration-300 group-hover:text-gold group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_rgba(255,215,0,0.8)]">
+                  {link.name}
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gold-gradient rounded-full transition-all duration-300 group-hover:w-full"></span>
+                </span>
               </Link>
             ))}
 
@@ -72,7 +73,7 @@ const Navbar = () => {
             <div className="relative">
               <button
                 onClick={() => setLangOpen(!langOpen)}
-                className="text-white/90 hover:text-gold transition-all duration-300 flex items-center gap-1.5"
+                className="text-white/90 hover:text-gold transition-all duration-300 flex items-center gap-1.5 border border-gold/30 px-3 py-1.5 rounded-full hover:border-gold"
                 title="Language"
               >
                 <FaGlobe size={16} />
@@ -109,7 +110,7 @@ const Navbar = () => {
             </Link>
             <Link
               to="/booking"
-              className="bg-gold hover:bg-gold-light text-primary-dark px-8 py-2.5 rounded-xl font-semibold text-sm uppercase tracking-widest transition-all duration-300 shadow-lg hover:shadow-gold/25 hover:shadow-xl"
+              className="btn-primary !px-8 !py-2.5 !text-sm !font-semibold rounded-xl"
             >
               {t('nav.book_now')}
             </Link>

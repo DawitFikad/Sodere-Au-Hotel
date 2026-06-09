@@ -37,7 +37,7 @@ const Reviews = () => {
   const renderStars = (n) => (
     <div className="flex gap-1">
       {[1, 2, 3, 4, 5].map((i) => (
-        <FaStar key={i} className={i <= n ? 'text-secondary' : 'text-slate-300'} size={16} />
+        <FaStar key={i} className={i <= n ? 'text-gold-24k drop-shadow-[0_0_5px_rgba(255,215,0,0.5)]' : 'text-slate-300'} size={16} />
       ))}
     </div>
   );
@@ -45,13 +45,13 @@ const Reviews = () => {
   return (
     <div className="pt-24 bg-white">
       <section className="bg-primary text-white py-32 relative overflow-hidden">
-        <motion.div
+        <motion.div 
           initial={{ scale: 1.2, opacity: 0 }}
           animate={{ scale: 1, opacity: 0.4 }}
           transition={{ duration: 1.5 }}
           className="absolute inset-0"
         >
-          <img src="https://images.unsplash.com/photo-1552581234-26160f608093?q=80&w=1000&auto=format&fit=crop" alt="Background" className="w-full h-full object-cover" />
+          <img src="/night view sodere 2.png" alt="Background" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-primary/60"></div>
         </motion.div>
         <div className="section-container relative z-10 text-center">
@@ -59,21 +59,21 @@ const Reviews = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]"
+            className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 text-white drop-shadow-[0_0_30px_rgba(255,215,0,0.5)]"
           >
-            {t('reviews.header.heading')} <span className="text-gold">{t('reviews.header.highlight')}</span>
+            {t('reviews.header.heading')} <span className="text-gold-shimmer">{t('reviews.header.highlight')}</span>
           </motion.h1>
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: '150px' }}
             transition={{ duration: 1, delay: 0.5 }}
-            className="h-1 bg-secondary mx-auto mb-8 shadow-lg"
+            className="h-1.5 bg-gold-gradient mx-auto mb-8 rounded-full shadow-[0_0_15px_rgba(255,215,0,0.5)]"
           ></motion.div>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.8 }}
-            className="text-secondary uppercase tracking-[0.5em] font-bold text-sm drop-shadow-md"
+            className="text-gold-24k uppercase tracking-[0.5em] font-bold text-sm drop-shadow-md"
           >
             {t('reviews.header.subtitle')}
           </motion.p>
